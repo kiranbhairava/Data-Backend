@@ -885,12 +885,25 @@ async def shutdown():
 # RUN APPLICATION
 # =============================================
 
+# if __name__ == "__main__":
+#     import uvicorn
+#     uvicorn.run(
+#         "main:app",
+#         host=APP_HOST,
+#         port=APP_PORT,
+#         reload=True,
+#         log_config=None
+#     )
+
+import os
+import uvicorn
+
 if __name__ == "__main__":
-    import uvicorn
+    port = int(os.environ.get("PORT", 8000))  # use Render's assigned port or fallback
     uvicorn.run(
         "main:app",
-        host=APP_HOST,
-        port=APP_PORT,
-        reload=True,
+        host="0.0.0.0",
+        port=port,
+        reload=False,  # disable reload in production
         log_config=None
     )
